@@ -1,4 +1,4 @@
-# Bài 5: Lập trình Socket TCP – Time Protocol (Buổi 5)
+# Bài 5: Lập trình Socket TCP (Buổi 5)
 
 Bài làm Java cho tài liệu `VD01.pdf`..`VD06.pdf` (`VD05-1`..`VD05-6`): Time Protocol, Daytime Protocol, thông tin Socket, và 3 cặp Client/Server TCP tự tạo. Mỗi ví dụ có phần cơ bản (đề) và phần mở rộng (`-MR`).
 
@@ -15,8 +15,8 @@ cd LT_BAI_TAP_LOP/BUOI5 && bash menu.sh
 ```
 
 Menu gồm 2 bước:
-1. Chọn thư mục ví dụ (`VD1`), hoặc `K` để chạy kiểm thử tự động, `0` để thoát.
-2. Chọn file trong thư mục đó (`VD1-1.java` hoặc `VD1-1-MR.java`). Menu biên dịch lại vào `VD1/bin/`, chạy bài, rồi chờ Enter để quay lại.
+1. Chọn thư mục ví dụ (`VD1`–`VD6`), hoặc `K` để chạy kiểm thử tự động, `0` để thoát.
+2. Chọn file trong thư mục đó. Menu biên dịch lại vào `VD*/bin/`, chạy bài, rồi chờ Enter để quay lại.
 
 ## Kiểm thử tự động
 
@@ -24,7 +24,7 @@ Menu gồm 2 bước:
 cd LT_BAI_TAP_LOP/BUOI5 && bash kiem_thu.sh
 ```
 
-Script biên dịch mọi thư mục `VD*/`, sau đó kiểm thử toàn bộ `VD1`..`VD6` (đề và mở rộng). Giữa các lần gọi `time.nist.gov` có nghỉ 7 giây để tránh bị server giới hạn tần suất. Tổng cộng có 21 kiểm thử.
+Script biên dịch mọi thư mục `VD*/`, sau đó kiểm thử toàn bộ `VD1`..`VD6` (đề và mở rộng). Giữa các lần gọi `time.nist.gov` có nghỉ 7 giây để tránh bị server giới hạn tần suất. Kết quả lần chạy đầy đủ gần nhất: **21 pass, 0 fail**.
 
 ## Cấu trúc thư mục
 

@@ -15,7 +15,7 @@ cd LT_BAI_TAP_LOP/BUOI6 && bash menu.sh
 ```
 
 Menu gồm 2 bước:
-1. Chọn thư mục ví dụ (`VD1` hoặc `VD2`), hoặc `K` để chạy kiểm thử tự động, `0` để thoát.
+1. Chọn thư mục ví dụ (`VD1`–`VD4`), hoặc `K` để chạy kiểm thử tự động, `0` để thoát.
 2. Chọn file trong thư mục đó để biên dịch vào `VD*/bin/` và chạy.
 
 Với bài Client/Server, cần mở 2 terminal: chạy file `*-Server*.java` trước, rồi chạy file `*-Client*.java`.
