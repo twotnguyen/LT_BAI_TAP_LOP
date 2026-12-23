@@ -1,0 +1,28 @@
+{
+  "src_dir": "/Users/twot/Documents/CODE/LTM/LT_BAI_TAP_LOP/BUOI_3",
+  "template": "/Users/twot/Documents/CODE/LTM/LT_BAI_TAP_LOP/BUOI_3/CHẤM BÀI BUỔI 3-MAU.docx",
+  "out": "/Users/twot/Documents/CODE/LTM/LT_BAI_TAP_LOP/BUOI_3/Nguyen_Ngoc_Tinh-2380614851.docx",
+  "student": {
+    "name": "Nguyễn Ngọc Tình – 23DTHD6",
+    "mssv": "2380614851",
+    "name_label": "Họ tên sinh viên:"
+  },
+  "title_old": "BÀI TẬP BUỔI ",
+  "title_new": "BÀI TẬP BUỔI ",
+  "groups": [
+    {"title": "CÁC VÍ DỤ LỚP THREAD", "items": [
+      {"key": "VD01_1", "label": "VD01-1", "runs": [
+        {"stdin": "\n", "note": "Đề: 2 thread, mỗi thread in 0..499"},
+        {"stdin": "MR\n", "note": "Mở rộng: 3 thread, thread 3 chạy trễ hơn 2s"}
+      ]},
+      {"key": "VD01_2", "label": "VD01-2", "runs": [
+        {"stdin": "\n", "note": "Đề: đồng hồ 10 lần, mỗi lần 1s"},
+        {"stdin": "MR\n", "note": "Mở rộng: nghỉ 3s sau lần 5"}
+      ]},
+      {"key": "VD01_3", "label": "VD01-3", "runs": [
+        {"stdin": "\n", "note": "Đề: main sleep 2000ms rồi interrupt()"},
+        {"stdin": "MR\n", "note": "Mở rộng: interrupt() dừng tại đếm 10"}
+      ]}
+    ]}
+  ]
+}

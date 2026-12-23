@@ -1,0 +1,39 @@
+{
+  "src_dir": "/Users/twot/Documents/CODE/LTM/BAI_TAP_LOP/BUOI_2.2",
+  "template": "/Users/twot/Documents/CODE/LTM/BAI_TAP_LOP/BUOI_2/CHẤM BÀI BUỔI 2-1.docx",
+  "out": "/Users/twot/Documents/CODE/LTM/BAI_TAP_LOP/BUOI_2.2/BAO_CAO_BUOI_2-2.docx",
+  "student": {"name": "Nguyen Ngoc Tinh", "mssv": "2380614851"},
+  "title_old": "2-1",
+  "title_new": "2-2",
+  "groups": [
+    {"title": "LUỒNG BYTE XUẤT", "items": [
+      {"key": "VD01_1", "label": "VD01-1", "runs": [{"note": "Ghi file out-data.txt"}]},
+      {"key": "VD01_2", "label": "VD01-2", "runs": [{"note": "Ghi file out-data2.txt"}]},
+      {"key": "VD01_3", "label": "VD01-3", "runs": [{"note": "Copy input.txt sang out.txt"}]}
+    ]},
+    {"title": "CÁC VÍ DỤ LUỒNG KÝ TỰ", "items": [
+      {"key": "VD02_1", "label": "VD02-1", "runs": [{"note": "In nội dung data.txt"}]},
+      {"key": "VD02_2", "label": "VD02-2 (có mở rộng)", "runs": [
+        {"stdin": "\n", "note": "Enter: mảng mặc định"},
+        {"stdin": "Nguyễn Ngọc Tình\n", "note": "Mở rộng: nhập chuỗi từ bàn phím"}]},
+      {"key": "VD02_3", "label": "VD02-3 (có mở rộng)", "runs": [
+        {"stdin": "\n", "note": "Enter: chuỗi mặc định"},
+        {"stdin": "Nguyễn Ngọc Tình\n", "note": "Mở rộng: nhập chuỗi từ bàn phím"}]}
+    ]},
+    {"title": "CÁC VÍ DỤ LUỒNG LỌC DỮ LIỆU", "items": [
+      {"key": "VD03_1", "label": "VD03-1 (có mở rộng)", "runs": [{"stdin": "\n", "note": "Enter: chuỗi mặc định (mở rộng)"}]},
+      {"key": "VD03_2", "label": "VD03-2", "runs": [{"note": "Đọc lại testout.txt (chạy sau VD03-1)"}]},
+      {"key": "VD03_3", "label": "VD03-3", "runs": [{"note": "Ghi filedata.txt"}]},
+      {"key": "VD03_4", "label": "VD03-4", "runs": [{"note": "Đọc lại filedata.txt (chạy sau VD03-3)"}]},
+      {"key": "VD03_4MR", "label": "VD03-4 (mở rộng)", "runs": [
+        {"stdin": "5 Nguyễn Ngọc Tình 100.75 7\n", "note": "Mở rộng: tự phân loại từ nhập vào"}]}
+    ]},
+    {"title": "CÁC VÍ DỤ LUỒNG ĐỆM DỮ LIỆU", "items": [
+      {"key": "VD04_1", "label": "VD04-1", "runs": [{"note": "So sánh thời gian ghi"}]}
+    ]},
+    {"title": "CÁC LỚP NHẬP/XUẤT ĐỊNH KIỂU DỮ LIỆU (SCANNER / PRINTWRITER)", "items": [
+      {"key": "VD05_1", "label": "VD05-1", "runs": [{"stdin": "Nguyễn Ngọc Tình\n15\n", "note": "Nhập tên và tuổi"}]},
+      {"key": "VD05_2", "label": "VD05-2", "runs": [{"note": "Ghi ketqua.txt"}]}
+    ]}
+  ]
+}
