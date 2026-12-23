@@ -17,13 +17,15 @@ Các buổi tiếp theo sẽ thêm vào cùng cấu trúc (ví dụ `BUOI7/`).
 
 ## Cách chạy chung
 
-Mỗi buổi có hai script ở thư mục gốc của buổi:
+Mỗi buổi có hai script ở thư mục gốc của buổi. Từ thư mục gốc repo đã clone:
 
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6   # ví dụ buổi 6
-bash menu.sh             # Chọn bài để chạy
-bash kiem_thu.sh         # Chạy kiểm thử tự động cho cả buổi
+cd BUOI6                # ví dụ buổi 6
+bash menu.sh            # Chọn bài để chạy
+bash kiem_thu.sh        # Chạy kiểm thử tự động cho cả buổi
 ```
+
+Nếu đang đứng sẵn trong thư mục buổi, chỉ cần chạy `bash menu.sh` hoặc `bash kiem_thu.sh`.
 
 Yêu cầu: JDK 8 trở lên. Đã kiểm tra với `javac` 24 trên macOS.
 

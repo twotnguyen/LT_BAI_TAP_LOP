@@ -3,12 +3,36 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.Enumeration;
 
 class VD6_1_Server_MR {
     static final int PORT = 100;
+
+    static InetAddress diaChiNoiBo(InetAddress macDinh) throws IOException {
+        if (macDinh instanceof Inet4Address && macDinh.isSiteLocalAddress()) {
+            return macDinh;
+        }
+        Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
+        while (interfaces != null && interfaces.hasMoreElements()) {
+            NetworkInterface ni = interfaces.nextElement();
+            if (!ni.isUp() || ni.isLoopback()) {
+                continue;
+            }
+            Enumeration<InetAddress> addresses = ni.getInetAddresses();
+            while (addresses.hasMoreElements()) {
+                InetAddress address = addresses.nextElement();
+                if (address instanceof Inet4Address && address.isSiteLocalAddress()) {
+                    return address;
+                }
+            }
+        }
+        return macDinh;
+    }
 
     static class EchoServer extends Thread {
         private final Socket socket;
@@ -39,7 +63,8 @@ class VD6_1_Server_MR {
     public static void main(String[] args) throws IOException {
         ServerSocket server = new ServerSocket(PORT);
         InetAddress local = InetAddress.getLocalHost();
-        System.out.println("Server: " + local.getHostName() + " / " + local.getHostAddress());
+        InetAddress ipNoiBo = diaChiNoiBo(local);
+        System.out.println("Server: " + local.getHostName() + " / " + ipNoiBo.getHostAddress());
         System.out.println("Server đang lắng nghe tại cổng " + PORT);
         while (true) {
             Socket client = server.accept();

@@ -10,8 +10,17 @@ Bài làm cho đề `VD06-1` (đề do người dùng cung cấp qua 3 ảnh; th
 
 ## Chạy nhanh bằng menu
 
+Từ thư mục gốc repo đã clone:
+
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6 && bash menu.sh
+cd BUOI6
+bash menu.sh
+```
+
+Nếu đang đứng sẵn trong thư mục `BUOI6/`, chỉ cần chạy:
+
+```bash
+bash menu.sh
 ```
 
 Menu gồm 2 bước:
@@ -31,8 +40,11 @@ Với bài Client/Server, cần mở 2 terminal: chạy Server trước, rồi c
 
 ## Kiểm thử tự động
 
+Từ thư mục gốc repo đã clone (hoặc đang ở `BUOI6/` thì bỏ `cd BUOI6`):
+
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6 && bash kiem_thu.sh
+cd BUOI6
+bash kiem_thu.sh
 ```
 
 Kết quả hiện tại: `18 pass, 0 fail`.
@@ -75,10 +87,12 @@ Ghi chú thực hiện:
 
 ## Hướng dẫn demo
 
+Các lệnh `cd BUOI6/VD6` bên dưới chạy từ thư mục gốc repo đã clone. Nếu đang đứng sẵn trong `BUOI6/`, chỉ cần dùng `cd VD6`.
+
 ### 1. Biên dịch
 
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6/VD6
+cd BUOI6/VD6
 javac -encoding UTF-8 -d bin *.java
 ```
 
@@ -113,7 +127,7 @@ Yêu cầu: đã biên dịch trong thư mục `BUOI6/VD6` (xem mục 1).
 #### Terminal 1 — chạy Server MR
 
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6/VD6
+cd BUOI6/VD6
 java -cp bin VD6_1_Server_MR
 ```
 
@@ -129,7 +143,7 @@ Giữ Terminal 1 mở trong suốt quá trình demo để quan sát log xử lý
 #### Terminal 2 — chạy Client B
 
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6/VD6
+cd BUOI6/VD6
 java -cp bin VD6_1_Client_MR
 ```
 
@@ -157,7 +171,7 @@ Nhận kết quả: TIEN TRINH 1
 #### Terminal 3 — chạy Client C để demo nhiều Client
 
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6/VD6
+cd BUOI6/VD6
 java -cp bin VD6_1_Client_MR
 ```
 
@@ -200,7 +214,7 @@ Yêu cầu:
 #### Bước 1 — Máy A: biên dịch và chạy Server
 
 ```bash
-cd LT_BAI_TAP_LOP/BUOI6/VD6   # chạy từ thư mục chứa repo đã clone
+cd BUOI6/VD6   # chạy từ thư mục chứa repo đã clone
 mkdir -p bin
 javac -encoding UTF-8 -d bin *.java
 java -cp bin VD6_1_Server_MR
@@ -228,7 +242,7 @@ Kiểm tra lại IP Wi-Fi thật của máy A:
   ipconfig
   ```
 
-Dùng IPv4 của card Wi-Fi. `InetAddress.getLocalHost()` có thể trả về IP card ảo/VPN/Tailscale; khi đó vẫn dùng IP Wi-Fi thật ở bước trên vì `ServerSocket(100)` lắng nghe trên mọi card mạng.
+Server MR tự chọn IPv4 nội bộ (`site-local`: `10.x`, `172.16–31.x`, `192.168.x`) trên interface đang hoạt động thay vì IP công cộng. Nếu máy có nhiều card nội bộ (Docker/VPN), đối chiếu thêm với IP Wi-Fi ở trên; mọi IPv4 nội bộ đều dùng được vì `ServerSocket(100)` lắng nghe trên mọi card mạng.
 
 Nếu bind cổng `100` bị từ chối trên hệ điều hành yêu cầu root cho cổng `< 1024`, chạy Server bằng `sudo`:
 
