@@ -106,11 +106,14 @@ java -cp bin VD6_1_Client
 
 Nhập `tien trinh 2` → nhận `Received: TIEN TRINH 2`. Có thể giữ Client 1 đang mở khi chạy Client 2 để thấy Server phục vụ nhiều Client bằng các thread riêng.
 
-### 3. Bản mở rộng — cổng 100
+### 3. Bản mở rộng — demo trên 1 máy (cổng 100)
 
-Terminal 1:
+Yêu cầu: đã biên dịch trong thư mục `BUOI6/VD6` (xem mục 1).
+
+#### Terminal 1 — chạy Server MR
 
 ```bash
+cd LT_BAI_TAP_LOP/BUOI6/VD6
 java -cp bin VD6_1_Server_MR
 ```
 
@@ -121,17 +124,25 @@ Server: <tên máy> / <IP>
 Server đang lắng nghe tại cổng 100
 ```
 
-Terminal 2:
+Giữ Terminal 1 mở trong suốt quá trình demo để quan sát log xử lý.
+
+#### Terminal 2 — chạy Client B
 
 ```bash
+cd LT_BAI_TAP_LOP/BUOI6/VD6
 java -cp bin VD6_1_Client_MR
 ```
 
-Nhập lần lượt:
+Client in dòng `Client <tên máy / IP / localport>`, rồi hỏi lần lượt:
 
 ```text
 Nhập IP Server: 127.0.0.1
 Nhập port Server: 100
+```
+
+Sau đó gửi chuỗi:
+
+```text
 Gửi chuỗi: tien trinh 1
 ```
 
@@ -141,7 +152,40 @@ Client nhận:
 Nhận kết quả: TIEN TRINH 1
 ```
 
-Nhập `exit` ở dòng `Gửi chuỗi:` để thoát Client. Dừng Server bằng `Ctrl+C`.
+**Giữ Terminal 2 đang mở (chưa nhập `exit`)** để Client B vẫn duy trì kết nối.
+
+#### Terminal 3 — chạy Client C để demo nhiều Client
+
+```bash
+cd LT_BAI_TAP_LOP/BUOI6/VD6
+java -cp bin VD6_1_Client_MR
+```
+
+Nhập:
+
+```text
+Nhập IP Server: 127.0.0.1
+Nhập port Server: 100
+Gửi chuỗi: tien trinh 2
+```
+
+Client C nhận:
+
+```text
+Nhận kết quả: TIEN TRINH 2
+```
+
+Trong lúc Client B vẫn đang mở, Client C vẫn nhận được phản hồi ngay. Đây là bằng chứng Server phục vụ nhiều Client đồng thời: nếu Server chỉ xử lý tuần tự, Client C sẽ phải chờ trong hàng đợi đến khi Client B thoát. Hai dòng `Nhận yêu cầu từ` với hai `port` khác nhau chỉ xác nhận có hai kết nối TCP, không tự nó chứng minh xử lý đồng thời.
+
+Quan sát Server có các dòng dạng:
+
+```text
+Nhận yêu cầu từ: client (localhost / 127.0.0.1 / <port>)
+Chuỗi nhận được: tien trinh 1
+KQ xử lý: TIEN TRINH 1
+```
+
+Sau khi cả hai Client đã nhận kết quả, nhập `exit` ở từng Client để thoát; dừng Server bằng `Ctrl+C`.
 
 ### 4. Demo nhiều máy (3 máy cùng Wi-Fi/LAN)
 
@@ -156,7 +200,7 @@ Yêu cầu:
 #### Bước 1 — Máy A: biên dịch và chạy Server
 
 ```bash
-cd ~/Documents/CODE/LTM/LT_BAI_TAP_LOP/BUOI6/VD6
+cd LT_BAI_TAP_LOP/BUOI6/VD6   # chạy từ thư mục chứa repo đã clone
 mkdir -p bin
 javac -encoding UTF-8 -d bin *.java
 java -cp bin VD6_1_Server_MR
@@ -243,7 +287,7 @@ Lưu ý: phải tạo thư mục `bin` trước khi `javac -d bin` (đặc biệ
 
 #### Bước 4 — Máy B và C: kết nối và gửi chuỗi
 
-Trên cả hai máy B, C nhập:
+Trên **máy B**, nhập:
 
 ```text
 Nhập IP Server: <IP-Wi-Fi-của-máy-A>
@@ -257,7 +301,36 @@ Máy B nhận:
 Nhận kết quả: TIEN TRINH B
 ```
 
-Giữ Client trên máy B đang mở, chạy Client trên máy C và nhập `tien trinh C`. Lúc này Server in hai dòng `Nhận yêu cầu từ: client (...)` với hai port khác nhau, chứng minh Server phục vụ nhiều Client đồng thời. Nhập `exit` ở từng Client để thoát; dừng Server bằng `Ctrl+C`.
+**Không nhập `exit` trên máy B** — giữ Client B đang mở và kết nối.
+
+Trên **máy C**, nhập:
+
+```text
+Nhập IP Server: <IP-Wi-Fi-của-máy-A>
+Nhập port Server: 100
+Gửi chuỗi: tien trinh C
+```
+
+Máy C nhận:
+
+```text
+Nhận kết quả: TIEN TRINH C
+```
+
+Máy C nhận kết quả trong lúc Client B vẫn đang kết nối. Đó là bằng chứng Server phục vụ nhiều Client đồng thời: nếu Server xử lý tuần tự, Client C sẽ phải chờ đến khi Client B thoát mới nhận được phản hồi. Hai dòng `Nhận yêu cầu từ` với hai port khác nhau chỉ xác nhận có hai kết nối TCP, không tự chứng minh xử lý đồng thời.
+
+Trên máy A, Server sẽ in thông tin dạng:
+
+```text
+Nhận yêu cầu từ: client (<tên-máy-B> / <IP-B> / <port-B>)
+Chuỗi nhận được: tien trinh B
+KQ xử lý: TIEN TRINH B
+Nhận yêu cầu từ: client (<tên-máy-C> / <IP-C> / <port-C>)
+Chuỗi nhận được: tien trinh C
+KQ xử lý: TIEN TRINH C
+```
+
+Sau khi cả hai Client đã nhận kết quả, nhập `exit` ở từng Client để thoát; dừng Server bằng `Ctrl+C`.
 
 #### Bước 5 — Kiểm tra kết nối trước khi chạy Java
 
