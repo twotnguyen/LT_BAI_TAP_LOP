@@ -84,6 +84,7 @@ Ghi chú thực hiện:
 - Class phụ `EchoServer` được lồng dạng `static class` trong class Server.
 - Bản mở rộng dùng cổng `100` theo đề. Trên máy demo hiện tại, Server bind cổng `100` thành công khi chạy bằng user thường; trên hệ điều hành yêu cầu quyền đặc biệt cho cổng `< 1024`, chạy Server bằng `sudo`.
 - Client mở rộng tạo `Socket`, bind cổng tạm trước khi in `Client <...>` để có `localport` giống kết quả mẫu, sau đó mới hỏi IP/port Server và kết nối.
+- Server và Client mở rộng lấy IPv4 của card mạng theo tuyến mặc định bằng `DatagramSocket` UDP `connect` tới `8.8.8.8:53` (không gửi gói tin); nếu lỗi thì quay về `InetAddress.getLocalHost()`.
 
 ## Hướng dẫn demo
 
@@ -242,7 +243,7 @@ Kiểm tra lại IP Wi-Fi thật của máy A:
   ipconfig
   ```
 
-Server MR tự chọn IPv4 nội bộ (`site-local`: `10.x`, `172.16–31.x`, `192.168.x`) trên interface đang hoạt động thay vì IP công cộng. Nếu máy có nhiều card nội bộ (Docker/VPN), đối chiếu thêm với IP Wi-Fi ở trên; mọi IPv4 nội bộ đều dùng được vì `ServerSocket(100)` lắng nghe trên mọi card mạng.
+Server MR và Client MR lấy IP của card mạng theo tuyến mặc định bằng `DatagramSocket` UDP `connect` tới `8.8.8.8:53` (không gửi gói tin), nên tránh được trường hợp `InetAddress.getLocalHost()` trả về IP công cộng do DNS và tránh chọn nhầm card ảo. Nếu lỗi (không có mạng), code quay về `InetAddress.getLocalHost()`. Khi demo nhiều máy, vẫn đối chiếu IP Server in ra với IP Wi-Fi thật (`ipconfig getifaddr en0` / `ipconfig`); `ServerSocket(100)` lắng nghe trên mọi card mạng.
 
 Nếu bind cổng `100` bị từ chối trên hệ điều hành yêu cầu root cho cổng `< 1024`, chạy Server bằng `sudo`:
 

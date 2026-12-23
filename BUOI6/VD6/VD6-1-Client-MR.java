@@ -3,17 +3,28 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 
 class VD6_1_Client_MR {
+    static InetAddress diaChiNoiBo(InetAddress macDinh) {
+        try (DatagramSocket u = new DatagramSocket()) {
+            u.connect(InetAddress.getByName("8.8.8.8"), 53);
+            return u.getLocalAddress();
+        } catch (IOException e) {
+            return macDinh;
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         BufferedReader user = new BufferedReader(new InputStreamReader(System.in));
         Socket socket = new Socket();
         socket.bind(new InetSocketAddress(0));
         InetAddress local = InetAddress.getLocalHost();
-        System.out.println("Client <" + local.getHostName() + " / " + local.getHostAddress()
+        InetAddress ipNoiBo = diaChiNoiBo(local);
+        System.out.println("Client <" + local.getHostName() + " / " + ipNoiBo.getHostAddress()
                 + " / " + socket.getLocalPort() + ">");
         System.out.println();
         System.out.print("Nhập IP Server: ");
