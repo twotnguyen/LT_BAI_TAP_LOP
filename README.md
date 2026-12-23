@@ -11,7 +11,7 @@ Thư mục này chứa bài tập Java của từng buổi học. Mỗi buổi n
 | 3 | `BUOI_3/` | Lập trình đa tuyến: Thread, Runnable, đồng bộ, trao đổi dữ liệu giữa các thread | 43 pass, 0 fail |
 | 4 | `BUOI4/` | Quản lý địa chỉ kết nối mạng: `InetAddress` (`VD01`), `URL` (`VD02`), `URLConnection` (`VD03`) | 36 pass, 0 fail |
 | 5 | `BUOI5/` | Lập trình Socket TCP: `VD01`–`VD06` (Time/Daytime Protocol, thông tin Socket, Client/Server TCP) | Xem `BUOI5/README.md` |
-| 6 | `BUOI6/` | Kỹ thuật đa tiến trình (`VD01`) và tuần tự hóa đối tượng (`VD02`) | 13 pass, 0 fail |
+| 6 | `BUOI6/` | Đa tiến trình (`VD01`), tuần tự hóa `ArrayObject` (`VD02`), file `SinhVien` (`VD03`), FTP `GoiTinFile` (`VD04`) | 20 pass, 0 fail |
 
 Các buổi tiếp theo sẽ thêm vào cùng cấu trúc (ví dụ `BUOI7/`).
 

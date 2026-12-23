@@ -191,6 +191,73 @@ else
   check "VD2-1-Server-MR: cong 1234 dang ban" ban ranh
 fi
 
+# ---------- VD3: Ghi/đọc file đối tượng SinhVien (VD06-3, transient) ----------
+B3=VD3/bin
+rm -f sinhvien.dat dssv.dat
+
+out=$(run_limited 10 "$B3" VD3_1 2>&1)
+check "VD3-1: ghi sinhvien.dat va doc lai matKhau=null" \
+  "$([ -s sinhvien.dat ] && echo 1 || echo 0)-$(grep -c 'Mat khau: abc123' <<< "$out")-$(grep -c 'Mat khau: null' <<< "$out")" \
+  "1-1-2"
+
+out=$(printf 'VD3/dssv.txt\n' | run_limited 10 "$B3" VD3_1_MR 2>&1)
+check "VD3-1-MR: doc dssv.txt, luu dssv.dat va doc lai matKhau=null" \
+  "$([ -s dssv.dat ] && echo 1 || echo 0)-$(grep -c 'Mat khau: pass456' <<< "$out")-$(grep -c 'Mat khau: null' <<< "$out")" \
+  "1-1-3"
+
+rm -f sinhvien.dat dssv.dat
+
+# ---------- VD4: Mô phỏng FTP dùng tuần tự hóa GoiTinFile (VD06-4) ----------
+B4=VD4/bin
+rm -f nhan_mau_ftp.txt
+
+# Bản đề - cổng 2121
+SLOG="$TMP/vd4-base-server.log"
+started=0
+if ! port_busy 2121; then
+  java -cp "$B4" VD4_1_Server > "$SLOG" 2>&1 &
+  SPID=$!
+  if wait_log "$SLOG" '^FTP Server running on port 2121$' && kill -0 "$SPID" 2>/dev/null; then
+    started=1
+  fi
+fi
+if [ "$started" = 1 ]; then
+  out=$(printf 'VD4/mau_ftp.txt\n' | run_limited 10 "$B4" VD4_1_Client 2>&1)
+  check "VD4-1: tai mau_ftp.txt va luu nhan_mau_ftp.txt" \
+    "$(grep -c 'Ten tap tin: mau_ftp.txt' <<< "$out")-$(grep -c 'Da luu thanh: nhan_mau_ftp.txt' <<< "$out")-$(cmp -s VD4/mau_ftp.txt nhan_mau_ftp.txt && echo ok || echo sai)" \
+    "1-1-ok"
+  rm -f nhan_mau_ftp.txt
+
+  out=$(printf 'VD4/khong_ton_tai.txt\n' | run_limited 10 "$B4" VD4_1_Client 2>&1)
+  check "VD4-1: file khong ton tai bao loi tu Server" \
+    "$(grep -c 'Loi tu Server: Khong tim thay tap tin:' <<< "$out")" 1
+  stop_server
+else
+  check "VD4-1-Server: cong 2121 dang ban" ban ranh
+fi
+
+# Bản mở rộng - cổng 100
+SLOG="$TMP/vd4-mr-server.log"
+started=0
+if ! port_busy 100; then
+  java -cp "$B4" VD4_1_Server_MR > "$SLOG" 2>&1 &
+  SPID=$!
+  if wait_log "$SLOG" '^FTP Server dang lang nghe tai cong 100$' && kill -0 "$SPID" 2>/dev/null; then
+    started=1
+  fi
+fi
+if [ "$started" = 1 ]; then
+  out=$(printf '127.0.0.1\n100\nVD4/mau_ftp.txt\n' | run_limited 10 "$B4" VD4_1_Client_MR 2>&1)
+  wait_log "$SLOG" '^Da gui file mau_ftp.txt' || true
+  check "VD4-1-MR: nhap IP/port/file va tai thanh cong qua cong 100" \
+    "$(grep -c 'Da ket noi Server <' <<< "$out")-$(grep -c 'Da luu thanh: nhan_mau_ftp.txt' <<< "$out")-$(grep -c '^Da gui file mau_ftp.txt' "$SLOG")" \
+    "1-1-1"
+  rm -f nhan_mau_ftp.txt
+  stop_server
+else
+  check "VD4-1-Server-MR: khoi dong cong 100 (co the can sudo)" loi ok
+fi
+
 echo
 echo "TONG KET: $PASS pass, $FAIL fail"
 exit $FAIL
