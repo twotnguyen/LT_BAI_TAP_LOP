@@ -1,0 +1,2 @@
+Xin chao tu FTP UDP Server (VD07-6)!
+Day la noi dung tap tin mau nho (< 64KB) de kiem thu giao thuc UDP.
